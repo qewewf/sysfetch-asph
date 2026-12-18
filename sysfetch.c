@@ -1,6 +1,9 @@
 #include <stdio.h>
 #include <asphalt.h>
 
+/* colour of each logo line: 6 cyan, 4 blue, 8 grey, 7 white */
+char pal[24] = "66666666644444444487";
+
 void row(char *label, int key) {
     char buf[160];
     if (as_info(key, buf, 160) < 0) {
@@ -11,18 +14,30 @@ void row(char *label, int key) {
 }
 
 int main(void) {
-    char logo[513];
-    int n = as_read("logo.txt", logo, 512);
+    char logo[1025];
+    int n = as_read("logo.txt", logo, 1024);
     int color;
+    int i;
+    int line;
 
-    as_color(6);
     if (n > 0) {
-        logo[n] = 0;
-        puts(logo);
+        line = 0;
+        as_color(pal[0] - '0');
+        for (i = 0; i < n; i++) {
+            putchar(logo[i]);
+            if (logo[i] == '\n') {
+                line++;
+                if (pal[line] != 0) {
+                    as_color(pal[line] - '0');
+                }
+            }
+        }
+        as_color(0);
     } else {
+        as_color(6);
         puts("=== ASPHALT OS ===");
+        as_color(0);
     }
-    as_color(0);
 
     row("OS", 0);
     row("Version", 1);
