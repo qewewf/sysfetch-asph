@@ -1,0 +1,9 @@
+format=1
+name=sysfetch
+version=1.0.0
+description=Show Asphalt OS, hardware, storage and desktop information
+license=0BSD
+requires=0.5.0
+source=sysfetch.c
+entry=main
+resources=logo.txt
